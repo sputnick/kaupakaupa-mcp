@@ -80,7 +80,7 @@ The catalogue is crawled and classified automatically. These four cases come up 
 
 **A 30-day low far below the current price.** `lowest_30d` much lower than the price can be a sale that ended or bad data. Call `get_price_history` before you call anything a deal. Its `points` are the price a shopper paid at each change, and each point holds from its time until the next. Its `sale_spans` list the periods when the shop's list price was above the price charged: `from`, `to` (absent while the sale is still on), `list_price` and `sale_price`. `sale_spans` is left out when the shop publishes no list price, which is common, so a missing `sale_spans` does not mean there was no price drop: read the `points`. For the same reason `discount_price` is often absent on a product whose price did drop, and `lowest_30d` can lag a price change by a day.
 
-Two smaller ones: `brand` is the shop's own value and can be missing or hold the shop's name, so when the `brands` filter returns little, put the brand in `query`. And `image_url` is the shop's own file, which may refuse to load or be in a format your client cannot show; do not promise a picture.
+One smaller one: `brand` is the shop's own value and can be missing or hold the shop's name, so when the `brands` filter returns little, put the brand in `query`. Answers carry no pictures and no picture addresses for now, and no shop's own web address: the `url` is the only way to the shop, so do not try to work out or guess a shop address.
 
 ## 6. Cheapest price including delivery
 

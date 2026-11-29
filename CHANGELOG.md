@@ -4,6 +4,9 @@ Changes to the server's tools and to this guide, newest first.
 
 ## 2026-11-29
 
+- Server: answers no longer contain any shop's own web address. Product and shop links carry only KaupaKaupa's own ids and are resolved when followed. Links handed out earlier keep working.
+- Server: the `image_url` field is removed from `search_products`, `get_product` and `get_products`. Pictures will return in a later version, delivered by KaupaKaupa.
+- Server: web addresses inside shop-written text (descriptions, a shop's about text) are removed.
 - Server: matching the same product across shops finds more products, so `get_offers` lists other sellers more often. The search-by-name fallback stays for when it is empty.
 
 ## 2026-11-27 (evening)

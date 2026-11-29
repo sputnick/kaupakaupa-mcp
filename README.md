@@ -53,7 +53,7 @@ Then ask something:
 | `get_shop` | A shop's profile by domain, or shops by name |
 | `list_markets` | The markets served, with currency and default language |
 
-Every amount is `{amount, currency}` in whole units. Every product and shop `url` in an answer is a `go.kaupakaupa.is` link that takes the shopper to the shop. The only market today is `is` (Iceland), with prices in ISK.
+Every amount is `{amount, currency}` in whole units. Every product and shop `url` in an answer is a `go.kaupakaupa.is` link that takes the shopper to the shop. Answers never contain a shop's own web address: follow the link to reach the shop. The only market today is `is` (Iceland), with prices in ISK.
 
 The server sends its own usage instructions to the client when it connects, and each tool carries a description. A client that only has the address still gets everything it needs.
 
@@ -93,7 +93,7 @@ The catalogue is built by crawling shops and classifying their products automati
 - Matching the same product across shops misses some products, so an empty `get_offers` answer does not prove that only one shop sells it.
 - Categories are assigned automatically and are sometimes wrong.
 - The `brand` field is the shop's own value. It can be missing or hold the shop's name.
-- Product pictures are the shops' own files. Some refuse to load.
+- Answers carry no product pictures or picture addresses for now.
 
 ## Feedback
 
