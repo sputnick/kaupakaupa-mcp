@@ -31,7 +31,7 @@ Example request: "A Christmas gift for a woman who likes outdoor sports and fitn
 2. Use the `facets` in the answer to narrow: target gender, size and colour come back with ids you can pass in `attributes`.
 3. Sorting a whole category by `popularity` is rarely useful for gifts; keyword searches inside the budget give better shortlists.
 4. Build a shortlist from several shops. Call `get_products` once for the shortlist to add delivery facts.
-5. Say when a price is stale. Answers carry no pictures for now, so describe the product from its name and description.
+5. Say when a price is stale. If the user wants to see the products, repeat the search for the shortlist with `include_images: true` (experimental: up to four small pictures, one call each).
 
 ## Is this sale real?
 

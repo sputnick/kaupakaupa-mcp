@@ -78,6 +78,14 @@ cp -r kaupakaupa-mcp/skills/kaupakaupa-shopping ~/.claude/skills/
 
 A copied skill does not connect the server for you. Add the address first (see Quick start).
 
+## Pictures (experimental)
+
+`search_products` takes an optional `include_images: true`. The server then returns small JPEG pictures (at most 256 px) for up to the first four products, as image content after the text of the answer. The structured answer says which picture belongs to which product (`images`: `product_id` and `content_index`) and which products have no picture and why (`images_missing`).
+
+- Each picture counts as one call against the rate limit.
+- A picture can be missing: the shop refused, the file is too large or in a format the server cannot read, or the product has none.
+- This is a test and may change or be withdrawn. Whether your client passes image content on to the model depends on the client.
+
 ## Limits and privacy
 
 - 60 tool calls per minute and 2,000 per day per client address. Over the limit a tool answers "rate limit reached, try again in N s". In `get_products` each product counts as one call.
@@ -93,7 +101,7 @@ The catalogue is built by crawling shops and classifying their products automati
 - Matching the same product across shops misses some products, so an empty `get_offers` answer does not prove that only one shop sells it.
 - Categories are assigned automatically and are sometimes wrong.
 - The `brand` field is the shop's own value. It can be missing or hold the shop's name.
-- Answers carry no product pictures or picture addresses for now.
+- Pictures are an opt-in experiment (see below). Answers never carry a picture address.
 
 ## Feedback
 
