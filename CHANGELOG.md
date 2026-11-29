@@ -2,9 +2,17 @@
 
 Changes to the server's tools and to this guide, newest first.
 
+## 2026-11-29
+
+- Server: matching the same product across shops finds more products, so `get_offers` lists other sellers more often. The search-by-name fallback stays for when it is empty.
+
 ## 2026-11-27 (evening)
 
 - Server: searches sorted by price (`price_asc`, `price_desc`) or by `discount` now come back in that order on every page. The skill no longer asks you to re-sort a price-sorted page yourself.
+
+## 2026-11-27 (afternoon)
+
+- Skill: set a price floor on any price sort, read `get_shop` for the free-delivery threshold, and do not read a missing `sale_spans` as "no price drop". From a test of the README examples with two assistants.
 
 ## 2026-11-27
 
@@ -13,7 +21,3 @@ Changes to the server's tools and to this guide, newest first.
 - Server: `search_products` answers list the categories of the returned products (`result_categories`).
 - Server: three new tools, `get_products`, `get_price_history` and `list_markets`.
 - Server: the instructions and tool descriptions warn about accessories in device searches, wrong categories, missed matches, shop-supplied brands and pictures that may not load.
-
-## 2026-11-27 (later)
-
-- Skill: sort a price-sorted page yourself, set a price floor on any price sort, read `get_shop` for the free-delivery threshold, and do not read a missing `sale_spans` as "no price drop". From a test of the README examples with two assistants.
