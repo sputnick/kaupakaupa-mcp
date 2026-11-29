@@ -4,6 +4,7 @@ Changes to the server's tools and to this guide, newest first.
 
 ## 2026-11-29
 
+- Server (experimental pictures): large photos are no longer refused, `images_missing` now lists every product on the page without a picture, and products beyond the first four read `not_requested`.
 - Server (experimental): `search_products` takes `include_images: true` and returns small JPEG pictures for up to the first four products as image content, with `images` and `images_missing` in the answer. Each picture counts as one call.
 - Server: answers no longer contain any shop's own web address. Product and shop links carry only KaupaKaupa's own ids and are resolved when followed. Links handed out earlier keep working.
 - Server: the `image_url` field is removed from `search_products`, `get_product` and `get_products`. Pictures will return in a later version, delivered by KaupaKaupa.
