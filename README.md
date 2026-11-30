@@ -88,11 +88,18 @@ A copied skill does not connect the server for you. Add the address first (see Q
 
 ## Limits and privacy
 
+- Every answer says how much of the limit is left: a `rate_limit` object (`remaining_minute`, `remaining_day`) and a last text line such as "Rate limit: 19 calls left this minute, 1994 today". The figures are shared by every caller from the same address.
 - 60 tool calls per minute and 2,000 per day per client address. Over the limit a tool answers "rate limit reached, try again in N s". In `get_products` each product counts as one call.
 - Hosted assistants such as ChatGPT and Claude.ai call from the vendor's servers, so their users share those limits.
 - A search reaches at most 100 products (5 pages of 20). Narrow it with filters.
 - Usage is counted per tool and client name, without the caller's address or the query text. Searches are logged like searches on the website.
 - Shops that KaupaKaupa has withdrawn from its results are never returned by any tool.
+
+## Reading a search answer
+
+- Each product carries a `snippet`, the start of the shop's own description, and its `availability` (`in_stock`, `out_of_stock`, or empty when the shop does not say).
+- `total` is the size of the candidate set and includes loosely related products: a query with two real matches can report 200. `word_matches`, when present, is how many products match the words of the query. It is left out for queries that use search operators (`or`, a leading minus, quotes).
+- `result_categories` lists the categories of the products on the page, with codes you can filter by.
 
 ## Known limits of the data
 

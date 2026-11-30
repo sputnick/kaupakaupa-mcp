@@ -2,6 +2,16 @@
 
 Changes to the server's tools and to this guide, newest first.
 
+## 2026-11-30
+
+- Server: each search result carries a `snippet`, the start of the shop's description.
+- Server: `word_matches` says how many products match the words of the query; `total` is described as including loosely related products. The text of a search answer now opens with both numbers.
+- Server: every answer carries `rate_limit` (`remaining_minute`, `remaining_day`, `resets_in_seconds`) and ends with a "Rate limit:" text line.
+- Server: the text lines of products say "out of stock" or "stock unknown".
+- Server: removed `categories` and `categories_note` from `search_products` (the list had no codes and could not be used to refine; use `result_categories`), and `serving_status` from `get_product` and `get_products` (it repeated `availability`).
+- Server: shop-written text is cleaned more strictly: web addresses written in unusual forms and all control characters are removed.
+- Server: the instructions tell assistants to search in the market's language as well as the user's.
+
 ## 2026-11-29
 
 - Server (experimental pictures): large photos are no longer refused, `images_missing` now lists every product on the page without a picture, and products beyond the first four read `not_requested`.
