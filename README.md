@@ -78,7 +78,22 @@ cp -r kaupakaupa-mcp/skills/kaupakaupa-shopping ~/.claude/skills/
 
 A copied skill does not connect the server for you. Add the address first (see Quick start).
 
-## Pictures (experimental)
+## Pictures
+
+Each product in `search_products`, `get_product` and `get_products` carries an `image_url` when the shop gave the product a picture:
+
+```
+https://go.kaupakaupa.is/i/<product id>/256.jpg
+```
+
+Replace `256.jpg` with `512.jpg` for the larger size. It is a small JPEG served by KaupaKaupa, so you can put it straight into a page, a table or a Markdown image. It carries only KaupaKaupa's own product id.
+
+- A picture can be missing even when the link is there: the request then answers "not found". Have a fallback.
+- When the server is busy fetching, the request answers 503 with a `Retry-After` header. Try again after that many seconds.
+- Browsers may keep a copy but recheck with the server on each use, so a picture that is withdrawn stops showing.
+- Limits per client address: 1,200 picture requests a minute, and 30 a minute and 500 a day for pictures the server has to fetch for the first time. Over a limit the answer is 429 with `Retry-After`.
+
+### Pictures inside the reply (experimental)
 
 `search_products` takes an optional `include_images: true`. The server then returns small JPEG pictures (at most 256 px) for up to the first four products, as image content after the text of the answer. The structured answer says which picture belongs to which product (`images`: `product_id` and `content_index`) and which products have no picture and why (`images_missing`).
 
@@ -108,7 +123,7 @@ The catalogue is built by crawling shops and classifying their products automati
 - Matching the same product across shops misses some products, so an empty `get_offers` answer does not prove that only one shop sells it.
 - Categories are assigned automatically and are sometimes wrong.
 - The `brand` field is the shop's own value. It can be missing or hold the shop's name.
-- Pictures are an opt-in experiment (see below). Answers never carry a picture address.
+- Not every product has a picture, and a picture link can answer "not found". Answers never carry a shop's own picture address.
 
 ## Feedback
 

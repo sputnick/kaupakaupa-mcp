@@ -2,6 +2,10 @@
 
 Changes to the server's tools and to this guide, newest first.
 
+## 2026-12-01
+
+- Server: products carry `image_url` again, now a small JPEG served by KaupaKaupa at `https://go.kaupakaupa.is/i/<product id>/256.jpg` (`512.jpg` for the larger size). It never contains a shop's address. A picture can be missing; a busy server answers 503 with `Retry-After`.
+
 ## 2026-11-30
 
 - Server: each search result carries a `snippet`, the start of the shop's description.
