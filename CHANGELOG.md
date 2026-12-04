@@ -7,6 +7,7 @@ Changes to the server's tools and to this guide, newest first.
 - Server: the tool descriptions and the server's instructions say why to show the `url` as the link: it opens the product in its shop through `go.kaupakaupa.is`, which records the click. They no longer say "in place of the shop's own address".
 - Server: every tool states `openWorldHint: false`: the tools read only KaupaKaupa's own catalogue.
 - Plugin: `plugin.json` carries a version, `1.0.0`, raised with each release.
+- Guide: the README says what a click on a link records, that no shop pays for a place in the results, and that no click earns KaupaKaupa money today.
 
 ## 2026-12-11
 

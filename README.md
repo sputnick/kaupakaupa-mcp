@@ -53,7 +53,7 @@ Then ask something:
 | `get_shop` | A shop's profile by domain, or shops by name |
 | `list_markets` | The markets served, with currency and default language |
 
-Every amount is `{amount, currency}` in whole units. Every product and shop `url` in an answer is a `go.kaupakaupa.is` link that takes the shopper to the shop. Answers never contain a shop's own web address: follow the link to reach the shop. The only market today is `is` (Iceland), with prices in ISK.
+Every amount is `{amount, currency}` in whole units. Every product and shop `url` in an answer is a `go.kaupakaupa.is` link that takes the shopper to the shop. KaupaKaupa records each click on such a link (which product or shop, when, from which assistant, and the browser's user agent). The click record holds no IP address; like any web server, ours logs the address of the browser that opens the link and keeps it for a few days, and the shop is told the visit came from KaupaKaupa. No shop pays for a place in the results: they are ranked by relevance or by the sort you ask for, and KaupaKaupa earns nothing from a click today. Answers never contain a shop's own web address: follow the link to reach the shop. The only market today is `is` (Iceland), with prices in ISK.
 
 The server sends its own usage instructions to the client when it connects, and each tool carries a description. A client that only has the address still gets everything it needs.
 
@@ -108,6 +108,7 @@ Replace `256.jpg` with `512.jpg` for the larger size. It is a small JPEG served 
 - Hosted assistants such as ChatGPT and Claude.ai call from the vendor's servers, so their users share those limits.
 - A search reaches at most 100 products (5 pages of 20). Narrow it with filters.
 - Usage is counted per tool and client name, without the caller's address or the query text. Searches are logged like searches on the website.
+- A click on a `go.kaupakaupa.is` link is recorded before the shop opens. The privacy policy says what the record holds and how long it is kept.
 - Shops that KaupaKaupa has withdrawn from its results are never returned by any tool.
 
 ## Reading a search answer
