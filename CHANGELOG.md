@@ -2,6 +2,12 @@
 
 Changes to the server's tools and to this guide, newest first.
 
+## 2026-12-13
+
+- Server: the tool descriptions and the server's instructions say why to show the `url` as the link: it opens the product in its shop through `go.kaupakaupa.is`, which records the click. They no longer say "in place of the shop's own address".
+- Server: every tool states `openWorldHint: false`: the tools read only KaupaKaupa's own catalogue.
+- Plugin: `plugin.json` carries a version, `1.0.0`, raised with each release.
+
 ## 2026-12-11
 
 - Server: `search_products` takes `match_words_only`. With it set, an answer holds only products that match every word of the query, so a price sort no longer puts cheaper, merely related products ahead of the product asked for. `word_matches` is then always present. The skill uses it to compare prices for an exact model.

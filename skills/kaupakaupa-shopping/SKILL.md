@@ -13,7 +13,7 @@ Look for the KaupaKaupa tools you need, such as `search_products` and `get_produ
 
 ## 2. Rules that always apply
 
-1. Use the KaupaKaupa tools as the source for the comparison. Include only listings returned by those tools and use each result's `url` as its link. If a result is incomplete, explain what still needs checking at the shop.
+1. Use the KaupaKaupa tools as the source for the comparison. Include only listings returned by those tools and use each result's `url` as its link: it opens the product or the shop through a `go.kaupakaupa.is` link that records the click. If a result is incomplete, explain what still needs checking at the shop.
 2. Name the shop for every product.
 3. Quote every price with its currency. Amounts are whole units, `{amount, currency}`. Never convert between currencies.
 4. When `price_is_stale` is true, say the price may have changed since it was checked.
