@@ -4,19 +4,24 @@ Each recipe lists the calls in order. Amounts are examples in ISK for the `is` m
 
 ## Best price for a named device
 
-Example request: "What is the best price for an iPhone 18 Pro?"
+Example request: "Where can I find the best price for an iPhone 17 Pro 256GB?"
 
-1. Search with a price floor so accessories drop out.
+1. Search by model and storage in relevance order. A price floor can help remove accessories and placeholders.
 
    ```json
-   {"query": "iPhone 18 Pro", "price_min": {"amount": 100000, "currency": "ISK"}, "sort": "price_asc", "page_size": 20}
+   {"query": "iPhone 17 Pro 256GB", "price_min": {"amount": 100000, "currency": "ISK"}, "sort": "relevance", "page_size": 12}
    ```
 
-2. Read `result_categories`. If the page is still mostly accessories, raise the floor. Do not add a category filter yet: a shop may have filed the phone under the wrong category.
-3. Pick one listing and call `get_offers` with its id.
-4. If the offers list is empty or short, treat the search hits as the candidates. Keep only the same model and variant (check storage size in the names; some shops leave it out, so say so when you cannot tell).
-5. Call `get_products` with the candidate ids.
-6. Present shop, price, delivery, total and price-check date for each, cheapest total first. Say which rows you matched by name.
+   To list only the listings that contain every word, cheapest first, search again with `match_words_only`:
+
+   ```json
+   {"query": "iPhone 17 Pro 256GB", "match_words_only": true, "sort": "price_asc", "in_stock_only": true, "page_size": 10}
+   ```
+
+2. Check `word_matches`, `result_categories`, names and snippets. Separate the exact Pro 256GB from Pro Max, other capacities, accessories, and listings with unconfirmed storage.
+3. Pick a verified listing and call `get_offers` with its ID.
+4. If the offers list is empty or short, use the verified search hits and broaden a narrow price band if needed. Look up details for any candidates needed to confirm the variant, freshness or delivery.
+5. Present shop, item price, delivery status and price-check date. Rank confirmed delivered totals where available and label minimums or unknowns. Say which rows you matched by name.
 
 ## A gift within a budget
 
@@ -29,8 +34,8 @@ Example request: "A Christmas gift for a woman who likes outdoor sports and fitn
    ```
 
 2. Use the `facets` in the answer to narrow: target gender, size and colour come back with ids you can pass in `attributes`.
-3. Sorting a whole category by `popularity` is rarely useful for gifts; keyword searches inside the budget give better shortlists.
-4. Build a shortlist from several shops. Call `get_products` once for the shortlist to add delivery facts.
+3. When the user gives few preferences, explore distinct gift ideas and keep a short list of real choices across price points. Check details that affect recipient fit, such as adult sizing and whether an item requires another purchase.
+4. Deduplicate equivalent variants and offers. Explain each item's fit. Call `get_products` only for shortlisted items whose information needs verification.
 5. Say when a price is stale. To show the products, use each one's `image_url` (a small picture on KaupaKaupa's address; it may be missing). If your client cannot show linked pictures, repeat the search for the shortlist with `include_images: true` (experimental: up to four small pictures, one call each).
 
 ## Is this sale real?
@@ -44,20 +49,20 @@ Example request: "Is this Black Friday price actually a discount?"
    {"product_id": "<id>", "range": "90d"}
    ```
 
-3. Read `points` oldest first. Each point holds until the next one. A real sale shows a higher price holding for weeks before the drop. A price that rose shortly before the "sale" is a warning sign. Say what you see.
+3. Read the indexed retailer prices in `points` oldest first. Describe the duration of the preceding price and any increase just before the advertised drop. Compare the current price with earlier observations.
 4. Read `sale_spans`. A span with no `to` is a sale still on. A span whose `to` is in the past is a sale that ended, so a low `lowest_30d` from it is not today's price. A span's `from` is the start of the range you asked for when the sale began before it; ask for `all` to see the real start. `lowest` and `highest` give the extremes of the range with their dates.
-5. If the answer's `state` is `too_new`, there are fewer than 14 days of history: say there is not enough history to judge. If it is `unavailable`, there is no history to show.
+5. If the answer's `state` is `too_new`, there are fewer than 14 days of history. If it is `unavailable`, there is no history to show. If the user asked about this listing, report that limitation. If any suitable listing would answer the question, check one alternative before reporting what the available data supports.
 6. `get_offers` (or the name-search fallback) to see whether another shop is cheaper anyway.
 
 ## Splitting a shopping list across shops
 
 Example request: "I need these five things. How do I pay the least including delivery?"
 
-1. For each item, find the candidates (search, then `get_offers` or the fallback).
-2. Fetch all candidates with `get_products`, 10 ids per call.
-3. Group by shop. For each shop add the prices of the items you would buy there; if the sum reaches the shop's `free_over`, delivery is free, otherwise add `home_delivery_from` once per shop.
-4. Compare a few groupings: everything from the single cheapest shop, each item from its cheapest shop, and one where a second item is moved to a shop to reach its free-delivery threshold.
-5. Present the best grouping with a per-shop subtotal. Delivery figures are floors, and those with `is_estimate` are typical figures, so say the total is an estimate.
+1. Run one initial `search_products` per item with any required specifications and budget. Keep the eligible low-price options and note which shops cover several items.
+2. For the split basket, start with the lowest eligible item prices you found. For the single-shop option, pick the shop that covers the most items at plausible prices. Make one or two targeted searches for missing items there. If several items still lack a match, explain that you could only verify a split basket.
+3. Use `get_products` to verify finalists, up to 10 IDs per call. Check a shop's shipping profile only where it could change the comparison.
+4. Add item subtotals by shop. Apply a delivery charge or threshold only when it applies to the basket, method, and destination. Show calculations based on a listed floor as conditional and mark missing or conflicting charges as unconfirmed.
+5. Show the best supported single-shop and split options with product links. State which prices and charges you verified, and compare item subtotals where an all-in total is unavailable.
 
 ## Shopping locally with pickup
 

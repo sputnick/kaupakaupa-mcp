@@ -44,7 +44,7 @@ Then ask something:
 
 | Tool | What it does |
 |---|---|
-| `search_products` | Keyword search with filters: category, price range, brand, shop, attributes, on sale, in stock, sort |
+| `search_products` | Keyword search with filters: category, price range, brand, shop, attributes, on sale, in stock, sort, and an option to keep only products that match every word |
 | `get_product` | One product: price, discount, delivery facts, when the price was checked, description, category trail |
 | `get_products` | Up to 10 products at once, to compare candidates |
 | `get_offers` | The shops whose listings were matched as the same product, cheapest first |
@@ -114,6 +114,7 @@ Replace `256.jpg` with `512.jpg` for the larger size. It is a small JPEG served 
 
 - Each product carries a `snippet`, the start of the shop's own description, and its `availability` (`in_stock`, `out_of_stock`, or empty when the shop does not say).
 - `total` is the size of the candidate set and includes loosely related products: a query with two real matches can report 200. `word_matches`, when present, is how many products match the words of the query. It is left out for queries that use search operators (`or`, a leading minus, quotes).
+- With `match_words_only: true`, every product in the answer matches the words of the query: loosely related products are left out, and an empty answer stays empty instead of being retried with looser words. `word_matches` is then always present and equals `total`. Use it to rank one exact product by price; a listing can still match every word and be another variant.
 - `result_categories` lists the categories of the products on the page, with codes you can filter by.
 
 ## Known limits of the data

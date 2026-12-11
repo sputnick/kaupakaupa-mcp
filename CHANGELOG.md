@@ -2,6 +2,12 @@
 
 Changes to the server's tools and to this guide, newest first.
 
+## 2026-12-11
+
+- Server: `search_products` takes `match_words_only`. With it set, an answer holds only products that match every word of the query, so a price sort no longer puts cheaper, merely related products ahead of the product asked for. `word_matches` is then always present. The skill uses it to compare prices for an exact model.
+- Server: the `get_shop` free-shipping threshold is described as the shop's own figure, which can depend on delivery method and destination; product delivery figures cover home delivery. The fallback after an empty `get_offers` searches by model in relevance order and widens a price band before ruling out cheaper offers.
+- Skill: compare verified variants, keep gift suggestions varied, treat delivery figures as conditional, and limit searches for a basket.
+
 ## 2026-12-01
 
 - Server: products carry `image_url` again, now a small JPEG served by KaupaKaupa at `https://go.kaupakaupa.is/i/<product id>/256.jpg` (`512.jpg` for the larger size). It never contains a shop's address. A picture can be missing; a busy server answers 503 with `Retry-After`.
