@@ -1,0 +1,22 @@
+{
+  "name": "kaupakaupa-plugin-tools",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test:taxonomy": "python3 scripts/test_taxonomy.py",
+    "test:checks": "python3 -m unittest discover -s scripts -p '*checks.py'",
+    "test:package": "python3 scripts/test_package.py",
+    "test:agent": "python3 scripts/test_agent.py",
+    "test:mcp": "python3 scripts/test_mcp.py",
+    "test:plugin": "python3 scripts/test_plugin.py",
+    "prepare:review": "npm run validate && python3 scripts/prepare_review.py",
+    "package": "npm run validate && python3 scripts/package_plugin.py"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "yaml": "2.9.1"
+  }
+}

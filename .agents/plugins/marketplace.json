@@ -1,0 +1,20 @@
+{
+  "name": "kaupakaupa-mcp",
+  "interface": {
+    "displayName": "KaupaKaupa"
+  },
+  "plugins": [
+    {
+      "name": "kaupakaupa",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Shopping"
+    }
+  ]
+}

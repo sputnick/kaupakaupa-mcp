@@ -1,5 +1,7 @@
 {
   "name": "kaupakaupa",
+  "version": "0.2.0",
+  "author": { "name": "KaupaKaupa ehf.", "url": "https://kaupakaupa.is" },
   "description": "Search Icelandic online shops through KaupaKaupa: connects the KaupaKaupa MCP server and adds a shopping skill.",
   "homepage": "https://kaupakaupa.is",
   "repository": "https://github.com/sputnick/kaupakaupa-mcp",
