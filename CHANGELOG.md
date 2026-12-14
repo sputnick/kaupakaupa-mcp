@@ -2,6 +2,11 @@
 
 Changes to the server's tools and to this guide, newest first.
 
+## 2026-12-14
+
+- Server: calls from Claude.ai's address range have a higher limit of their own, 600 tool calls per minute and 50,000 per day for each address in the range, because all Claude.ai users call from a few of Anthropic's addresses. Every other address keeps 60 a minute and 2,000 a day.
+- Plugin: version `1.0.1`.
+
 ## 2026-12-13
 
 - Server: the tool descriptions and the server's instructions say why to show the `url` as the link: it opens the product in its shop through `go.kaupakaupa.is`, which records the click. They no longer say "in place of the shop's own address".

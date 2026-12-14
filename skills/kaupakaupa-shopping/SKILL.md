@@ -100,4 +100,4 @@ Worked examples with the exact calls are in [references/recipes.md](references/r
 
 ## 8. Limits
 
-60 calls per minute and 2,000 per day per client address; hosted assistants share them between users. When a tool answers "rate limit reached, try again in N s", wait that long and continue. Prefer one `get_products` call over many `get_product` calls, and ask only for the products you need.
+60 calls per minute and 2,000 per day per client address; hosted assistants share their vendor's limits between users (Claude.ai's address range has a higher limit: 600 a minute and 50,000 a day per address). When a tool answers "rate limit reached, try again in N s", wait that long and continue. Prefer one `get_products` call over many `get_product` calls, and ask only for the products you need.

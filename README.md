@@ -105,7 +105,7 @@ Replace `256.jpg` with `512.jpg` for the larger size. It is a small JPEG served 
 
 - Every answer says how much of the limit is left: a `rate_limit` object (`remaining_minute`, `remaining_day`) and a last text line such as "Rate limit: 19 calls left this minute, 1994 today". The figures are shared by every caller from the same address.
 - 60 tool calls per minute and 2,000 per day per client address. Over the limit a tool answers "rate limit reached, try again in N s". In `get_products` each product counts as one call.
-- Hosted assistants such as ChatGPT and Claude.ai call from the vendor's servers, so their users share those limits.
+- Hosted assistants call from the vendor's servers, so their users share the limits of the vendor's addresses. Claude.ai calls from Anthropic's published address range, which has a higher limit of its own: 600 tool calls per minute and 50,000 per day for each of those addresses, shared by the Claude.ai users whose calls come from it. Other hosted assistants, such as ChatGPT, share the ordinary limits above.
 - A search reaches at most 100 products (5 pages of 20). Narrow it with filters.
 - Usage is counted per tool and client name, without the caller's address or the query text. Searches are logged like searches on the website.
 - A click on a `go.kaupakaupa.is` link is recorded before the shop opens. The privacy policy says what the record holds and how long it is kept.
