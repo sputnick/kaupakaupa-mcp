@@ -31,8 +31,10 @@ for kind, ids in REVIEW_IDS.items():
 NEGATIVE_CASES = {"purchase", "private-account", "restricted-products"}
 
 
-def codex_isolation_args(config, selector=None):
+def codex_isolation_args(config, selector=None, endpoint=None):
     """Keep authentication in place while disabling inherited integrations per run."""
+    if selector is not None and endpoint is not None:
+        raise ValueError("Choose the installed plugin or direct MCP endpoint, not both")
     overrides = ["features.apps=false", "features.remote_plugin=false",
                  "features.hooks=false", "features.memories=false", "features.multi_agent=false",
                  'browser_use.default_origin_policy.access="deny"',
@@ -45,7 +47,11 @@ def codex_isolation_args(config, selector=None):
             enabled["_default"] = False
         if group == "plugins" and selector:
             enabled[selector] = True
-        value = "{" + ",".join(json.dumps(name) + "={enabled=" + str(state).lower() + "}"
+        if group == "mcp_servers" and endpoint is not None:
+            enabled["kaupakaupa"] = True
+        value = "{" + ",".join(json.dumps(name) + "={enabled=" + str(state).lower() +
+                               (",url=" + json.dumps(endpoint)
+                                if group == "mcp_servers" and name == "kaupakaupa" and endpoint is not None else "") + "}"
                                for name, state in enabled.items()) + "}"
         overrides.append(group + "=" + value)
     return [part for value in overrides for part in ("-c", value)]
@@ -250,12 +256,10 @@ def main():
             else:
                 with zipfile.ZipFile(archive) as bundle:
                     endpoint = json.loads(bundle.read("mcp.json"))["mcpServers"]["kaupakaupa"]["url"]
-                command += ["-c", f"mcp_servers.kaupakaupa.url={json.dumps(endpoint)}"]
             config_path = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "config.toml"
             config = tomllib.loads(config_path.read_text()) if config_path.exists() else {}
-            command += codex_isolation_args(config, selector if args.mode == "plugin" else None)
-            if args.mode == "direct":
-                command += ["-c", "mcp_servers.kaupakaupa.enabled=true"]
+            command += codex_isolation_args(config, selector if args.mode == "plugin" else None,
+                                             endpoint if args.mode == "direct" else None)
             report["isolation"] = "per-run table overrides disable apps and unrelated plugins/MCP servers; inventory checked before model"
             command.append(prompt)
         started = time.monotonic()

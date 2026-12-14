@@ -29,7 +29,7 @@ Look for the KaupaKaupa tools you need, such as `search_products` and `get_produ
 |---|---|
 | To find an exact model or explore a feature or gift | `search_products`, then verify the candidates |
 | Full facts on one product (delivery, freshness, description) | `get_product` |
-| Facts on several candidates at once | `get_products` (up to 10 ids; each id counts as one call) |
+| Facts on several candidates at once | `get_products` with `product_ids` (up to 10 returned product IDs; each ID counts as one call) |
 | Where one verified product is cheapest | `get_offers` for that verified listing, then the fallback in section 5 if it is empty |
 | To know if a sale is real | `get_price_history` |
 | To explore what exists | `browse_categories` |

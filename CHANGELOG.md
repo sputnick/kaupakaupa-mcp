@@ -4,7 +4,7 @@ Changes to the server's tools and to this guide, newest first.
 
 ## 2026-12-14
 
-- Skill: describe observed search limits without inventing retailer coverage; verify an exact variant before using it as an offers anchor.
+- Skill: describe observed search limits without inventing retailer coverage; verify an exact variant before using it as an offers anchor, and name the `product_ids` batch parameter explicitly.
 - Taxonomy: support regional locale selection and give an explicit English fallback when a label is missing. Tests now exercise lookup and TSV fallback in both extracted ZIP formats, with opt-in live filters derived from those files.
 - Evaluation: compare direct MCP with installed natural or explicit invocation. Review prompts are maintained in the portable manifest; unsupported requests may complete without tool calls.
 - Documentation: expand Icelandic onboarding, distinguish local installation from pending public listing, and refresh ChatGPT custom-connection guidance.

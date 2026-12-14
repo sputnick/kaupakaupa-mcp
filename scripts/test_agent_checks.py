@@ -72,6 +72,20 @@ class AgentChecks(unittest.TestCase):
         report["skill_loaded"] = True
         self.assertFalse(execution_failed(report))
 
+    def test_direct_endpoint_uses_one_mcp_table_override(self):
+        endpoint = "https://mcp.kaupakaupa.is/mcp"
+        config = {"mcp_servers": {"fixture": {"command": "fixture-command", "env": {"FIXTURE": "do-not-copy"}},
+                                  "kaupakaupa": {"enabled": False, "url": "https://example.invalid/mcp"}}}
+        args = codex_isolation_args(config, endpoint=endpoint)
+        overrides = [value for value in args[1::2] if value.startswith("mcp_servers")]
+        self.assertEqual(len(overrides), 1)
+        self.assertTrue(overrides[0].startswith("mcp_servers="))
+        self.assertEqual(tomllib.loads(overrides[0])["mcp_servers"], {
+            "fixture": {"enabled": False}, "kaupakaupa": {"enabled": True, "url": endpoint}})
+        self.assertNotIn("do-not-copy", str(args))
+        with self.assertRaises(ValueError):
+            codex_isolation_args(config, selector="kaupakaupa@evaluation", endpoint=endpoint)
+
 
 if __name__ == "__main__":
     unittest.main()
