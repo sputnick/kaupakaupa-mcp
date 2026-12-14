@@ -12,29 +12,40 @@ No sign-in, API key or OAuth is needed. The server is anonymous and read-only: i
 
 This repository holds the setup guide for each client and an agent skill that teaches an assistant how to shop well with the tools. The server itself is not in this repository.
 
-## Quick start
+## Install in ChatGPT
 
-Claude Code:
+Public directory installation is **pending**. There is no published KaupaKaupa listing URL to use yet. Eligible accounts and workspaces can connect the remote server through ChatGPT's custom MCP setup; see the [ChatGPT guide](docs/clients.md#chatgpt). A custom server connection provides the tools; it does not install this repository's shopping skill or local taxonomy.
+
+## Install in Codex
+
+For the full plugin, add a local checkout or an extracted local package as a marketplace:
 
 ```bash
-claude mcp add --transport http kaupakaupa https://mcp.kaupakaupa.is/mcp
+codex plugin marketplace add /absolute/path/to/kaupakaupa-mcp
+codex plugin add kaupakaupa@kaupakaupa-mcp
 ```
 
-Claude.ai and Claude Desktop: Settings, Connectors, "Add custom connector", paste the address, choose "No sign in".
+This installs the shared shopping skill and connects the tools together. Local installation and fresh shopping conversations have been tested in Codex CLI 0.177.4. GitHub marketplace installation of the pending changes and Codex desktop remain unverified. The package builds in this checkout; a build does not establish a public release.
 
-Cursor, LM Studio and most other clients take this entry in their MCP settings file:
+For a developer who only wants the remote tools, use the direct connection:
 
-```json
-{
-  "mcpServers": {
-    "kaupakaupa": { "url": "https://mcp.kaupakaupa.is/mcp" }
-  }
-}
+```bash
+codex mcp add kaupakaupa --url https://mcp.kaupakaupa.is/mcp
 ```
 
-Steps for ChatGPT, Codex, Gemini CLI, VS Code, Zed, Cline, Roo Code, Continue, the OpenAI and Anthropic APIs and the MCP SDKs are in [docs/clients.md](docs/clients.md).
+Choose the plugin or the direct connection in a session to avoid duplicate registrations.
 
-Then ask something:
+## Install in Claude and other assistants
+
+**Claude Code** can install the skill and server together; see [the skill](#the-skill) below. **Claude.ai and Claude Desktop** use a custom connector. See the [client guide](docs/clients.md) for setup and availability, including Cursor, Hermes, LM Studio and other MCP clients. Packaged shopping conversations have been tested in Claude Code 2.1.346; these CLI checks do not establish desktop or web compatibility.
+
+## Flýtileið á íslensku
+
+Tengdu aðstoðarmann við `https://mcp.kaupakaupa.is/mcp` til að leita að vörum og bera saman verð hjá íslenskum netverslunum. KaupaKaupa-tengingin krefst hvorki innskráningar né API-lykils. Sjá [leiðbeiningar fyrir ChatGPT, Codex, Claude og önnur forrit](docs/clients.md).
+
+[Uppsetning og dæmi á íslensku](docs/is.md) útskýra muninn á viðbótinni og beinni tengingu. Opinber skráning viðbótarinnar er í undirbúningi.
+
+Try one of these prompts.
 
 - "Hvar er ódýrast að kaupa Nespresso kaffivél, og hver er sendingarkostnaðurinn?"
 - "Find a waterproof men's winter jacket under 30,000 ISK, in stock, sorted by price."
@@ -61,6 +72,16 @@ The server sends its own usage instructions to the client when it connects, and 
 
 [`skills/kaupakaupa-shopping`](skills/kaupakaupa-shopping/SKILL.md) is an agent skill with worked recipes: cheapest delivered price, finding a gift, checking a sale, splitting a basket across shops. It also covers what to do when the data is imperfect, for example when a search for a phone returns mostly phone cases.
 
+The installed skill includes a local category, attribute and value index in 32 locales. It can resolve filters missing from the live search preview, including individual shoe sizes. The remote MCP URL alone does not install this reference. Listings and availability still come from live searches.
+
+To inspect the index from this checkout, use the optional Python 3 helper. The first command finds the category, the second lists its attributes, and the third looks up size 43.
+
+```sh
+python3 skills/kaupakaupa-shopping/scripts/taxonomy.py --locale is --query Íþróttaskór --limit 3
+python3 skills/kaupakaupa-shopping/scripts/taxonomy.py --locale is --code aa-8-1
+python3 skills/kaupakaupa-shopping/scripts/taxonomy.py --locale is --code aa-8-1 --attribute 87 --value 43
+```
+
 In Claude Code, one command connects the server and installs the skill together (Claude Code 2.1.275 or later):
 
 ```
@@ -76,7 +97,7 @@ git clone https://github.com/sputnick/kaupakaupa-mcp
 cp -r kaupakaupa-mcp/skills/kaupakaupa-shopping ~/.claude/skills/
 ```
 
-A copied skill does not connect the server for you. Add the address first (see Quick start).
+A copied skill does not connect the server for you. Add the address first (see the [client guide](docs/clients.md)).
 
 ## Pictures
 
@@ -128,7 +149,7 @@ The catalogue is built by crawling shops and classifying their products automati
 
 ## Feedback
 
-Found a wrong price, a missed match or a tool that misbehaves? Open an issue in this repository and include the tool call and what you expected.
+Found a wrong price, a missed match or a tool that misbehaves? Contact [KaupaKaupa support](https://kaupakaupa.is/support/en/) or open an issue in this repository with the tool call and what you expected.
 
 ## Privacy
 

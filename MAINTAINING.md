@@ -29,6 +29,29 @@ Update this repository in the same piece of work as any change to the server's t
 3. Run `claude plugin validate .` in this folder. The repository is also a Claude Code plugin (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json`), and the skill keeps to the frontmatter fields other agents accept (`name`, `description`).
 4. Add a dated line to `CHANGELOG.md`.
 
+## Validate and build a package
+
+Maintainers need Node 22 or later and Python 3.11 or later. Install the locked dependencies with `npm ci --ignore-scripts`. The portable schemas under `schemas/` are snapshots of the published Agent Plugins 1.0.0 schemas.
+
+| Command | Check |
+|---|---|
+| `npm run validate` | Offline JSON Schemas, manifests, endpoint consistency, skill frontmatter, and icon |
+| `npm run test:checks` | Offline regression tests for the live search assertions |
+| `npm run test:package` | Extract both ZIPs, verify their contents and run taxonomy lookup and TSV fallback outside the checkout |
+| `npm run test:package -- --live` | Also run four bounded searches using the first archive's derived category/value filters |
+| `npm run test:plugin` | Install from the local marketplace in a temporary Codex profile and verify the enabled skill and server declaration |
+| `npm run test:plugin -- /path/to/extracted-local-zip --live` | Verify all eight registered tools and run English and Icelandic word-only searches through the installed plugin |
+| `npm run test:mcp -- --shopping` | Live anonymous protocol and tool discovery, market lookup and two small searches |
+| `npm run test:mcp -- --shopping --word-matching` | Also check word-only counts, pagination, ordering, availability, empty results and blank-query rejection |
+| `npm run test:agent -- --client codex --archive dist/kaupakaupa-0.2.0-local.zip --case phone-en --output dist/evaluations/local` | Run a fresh signed-in shopping conversation and save evidence for manual review |
+| `npm run package` | Build the local Codex and Claude package and its SHA-256 checksum |
+| `npm run package -- --format openai-preview` | Build a review preview with OpenAI's anonymous auth metadata |
+| `npm run prepare:review` | Export canonical listing, cases and release notes to `dist/review/` |
+
+The preview uses the OpenAI submission format for MCP authentication. The portable package keeps the published Agent Plugins schema. Set matching versions in the root and Claude manifests before tagging a release. The tagged workflow produces downloadable archives and checksums and creates a draft GitHub release. It does not submit to either plugin directory. Before submission, check each directory’s policy, run shopping conversations on the installed version and verify the public listing information.
+
+See [testing the packaged plugin](docs/testing.md) for the agent test prerequisites, temporary installation, cleanup and answer-quality checks. A successful tool call is not a successful shopping recommendation.
+
 ## Client setup steps go stale
 
 `docs/clients.md` records the page and date each client's steps were checked against. Client menus change often. Re-check a section against its source page before you rely on it, and update the date.
@@ -36,3 +59,9 @@ Update this repository in the same piece of work as any change to the server's t
 ## What does not belong here
 
 No server code, no internal ticket numbers, no private repository names, and nothing about how the catalogue is built beyond what a user of the tools needs.
+
+## Refresh the shopping taxonomy
+
+The bundled Shopify Product Taxonomy data comes from the multilingual product-taxonomy checkout, version `2026-11-unstable` at `f262ea76`. Its license ships alongside the tables. Run `python3 scripts/build_taxonomy.py ../product-taxonomy` from the plugin root to regenerate. Only real locale directories under dist are used. Compare the locale list, counts and ID mappings before accepting a new snapshot. If upstream removes a locale, retire its obsolete TSV explicitly. Keep the excluded category roots in the helper and skill aligned with the public server.
+
+Run `npm run test:taxonomy`, then build both packages. Keep the generated tables in the repository so installation, offline validation and CI work without the source checkout. Packaging uses DEFLATE for the tables. Compare release hashes under the same Python and zlib versions.

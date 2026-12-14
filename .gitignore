@@ -1,0 +1,11 @@
+/dist/
+/node_modules/
+__pycache__/
+/.env*
+/.local/
+/.codex/
+/.aws/
+
+# Internal planning and test evidence.
+/docs/implementation-plan.md
+/docs/reports/

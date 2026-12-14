@@ -63,7 +63,7 @@ Source: https://code.claude.com/docs/en/mcp (checked 2026-11-23)
 
 ## ChatGPT
 
-ChatGPT has changed this flow. The current docs describe adding it as a custom MCP server in Plugins, on the web only:
+Public KaupaKaupa directory installation is pending. The following is a custom remote MCP connection, not installation of the packaged shopping skill. The current docs describe adding it in Plugins on the web:
 
 1. Go to Plugins (chatgpt.com/plugins), select the plus button, then "Add custom MCP server".
 2. Enter a name and an optional description.
@@ -72,22 +72,56 @@ ChatGPT has changed this flow. The current docs describe adding it as a custom M
 5. Tick "I understand and want to continue", then "Create as a plugin" and review the discovered tools.
 6. Install the plugin, start a new chat, type `@` and pick it.
 
-Developer Mode is not required for this flow, per the current help article. Plan requirements: on Business only admins and owners can create custom MCP server plugins; on Enterprise/Edu admins and owners can create them and only they can publish; Pro users can connect custom servers with read/fetch permissions only (this server is read-only). The article does not address Plus. It is web only, not mobile. The help article says there are no geo restrictions; availability in your country and workspace still depends on your plan and workspace settings, so check there if the option is missing. Both SSE and streaming HTTP are supported.
+Developer Mode is not required for this flow. Availability depends on the account and workspace. The current help page documents Business and Enterprise/Edu access; Business creation requires an admin or owner, while Enterprise/Edu may grant selected members creation permission. Only admins and owners publish workspace connections. If the option is absent, check the account's current availability and permissions rather than assuming the server is down. These steps have not been exercised in ChatGPT for this package.
 
-Source: https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta , https://developers.openai.com/api/docs/guides/developer-mode (checked 2026-11-23)
+Sources checked 2026-12-14: [Custom MCP connections](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt), [Connect and test a plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
-## OpenAI Codex CLI
+## Codex CLI
 
-Add to `~/.codex/config.toml` (or `.codex/config.toml` in a trusted project):
+Connect directly to the anonymous server:
+
+```bash
+codex mcp add kaupakaupa --url https://mcp.kaupakaupa.is/mcp
+codex mcp list
+```
+
+The equivalent configuration in `~/.codex/config.toml` or in a trusted project's `.codex/config.toml` is:
 
 ```toml
 [mcp_servers.kaupakaupa]
 url = "https://mcp.kaupakaupa.is/mcp"
 ```
 
-`codex mcp list` shows the result. The docs show `codex mcp add <name> --url <address>` only in an OAuth example, so use the config file for a no-auth server. The docs say Codex connects without authentication when no credential source resolves.
+The repository also has a local marketplace with the plugin and shared shopping skill. From a checkout or extracted local package, use its absolute path:
 
-Source: https://learn.chatgpt.com/docs/extend/mcp?surface=cli (checked 2026-11-23)
+```bash
+codex plugin marketplace add /absolute/path/to/kaupakaupa-mcp
+codex plugin add kaupakaupa@kaupakaupa-mcp
+```
+
+Choose either the plugin or the direct connection in a session to avoid registering the same server twice.
+
+Sources checked 2026-12-10. [MCP in Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli), [Plugin packaging](https://developers.openai.com/plugins/build/plugins)
+
+## Hermes
+
+Add the anonymous remote server:
+
+```bash
+hermes mcp add kaupakaupa --url https://mcp.kaupakaupa.is/mcp
+```
+
+When prompted about authentication, select no authentication, then enable the shopping tools. Start a new session or run `/reload mcp`. The equivalent entry in `~/.hermes/config.yaml` is:
+
+```yaml
+mcp_servers:
+  kaupakaupa:
+    url: https://mcp.kaupakaupa.is/mcp
+```
+
+This connects the tools; it does not install this repository's shopping skill. These instructions were checked against the documentation, but a Hermes shopping conversation has not been validated for this release.
+
+Source checked 2026-12-14: [Hermes MCP documentation](https://hermesagent.com/docs/user-guide/features/mcp).
 
 ## Gemini CLI
 

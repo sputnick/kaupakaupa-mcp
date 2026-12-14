@@ -2,11 +2,31 @@
 
 Changes to the server's tools and to this guide, newest first.
 
+## 2026-12-14
+
+- Skill: describe observed search limits without inventing retailer coverage; verify an exact variant before using it as an offers anchor.
+- Taxonomy: support regional locale selection and give an explicit English fallback when a label is missing. Tests now exercise lookup and TSV fallback in both extracted ZIP formats, with opt-in live filters derived from those files.
+- Evaluation: compare direct MCP with installed natural or explicit invocation. Review prompts are maintained in the portable manifest; unsupported requests may complete without tool calls.
+- Documentation: expand Icelandic onboarding, distinguish local installation from pending public listing, and refresh ChatGPT custom-connection guidance.
+
+## 2026-12-13
+
+- Plugin 0.2.0 adds a multilingual category and attribute reference to the shopping skill. It includes localized values and an optional offline lookup helper. The remote tools are unchanged.
+- Skill: conflicting model details and missing variant attributes stay outside the ranked comparison. Exact-model searches now have an initial four-search budget and reuse candidate details.
+- Testing: added fresh packaged-plugin shopping conversations for Codex and Claude, plus regression checks for live word-only search, pagination, offer-price ordering and invalid input.
+- Packaging: enforce archive size and entry limits. CI validates main-branch changes and creates a draft GitHub release with validated ZIPs and checksums on matching version tags.
+
 ## 2026-12-11
 
 - Server: `search_products` takes `match_words_only`. With it set, an answer holds only products that match every word of the query, so a price sort no longer puts cheaper, merely related products ahead of the product asked for. `word_matches` is then always present. The skill uses it to compare prices for an exact model.
 - Server: the `get_shop` free-shipping threshold is described as the shop's own figure, which can depend on delivery method and destination; product delivery figures cover home delivery. The fallback after an empty `get_offers` searches by model in relevance order and widens a price band before ruling out cheaper offers.
 - Skill: compare verified variants, keep gift suggestions varied, treat delivery figures as conditional, and limit searches for a basket.
+
+## 2026-12-10
+
+- Added the local Agent Plugins package and Codex marketplace, reproducible ZIP builds, and separate validation and live smoke tests.
+- Updated the shared shopping skill and recipes to compare verified variants, diversify gifts, distinguish delivery estimates from quotes, and describe indexed price history accurately.
+- Replayed the shopping pilot and added a search limit for baskets of up to five items. Open-ended gift searches now start with physical products.
 
 ## 2026-12-01
 
