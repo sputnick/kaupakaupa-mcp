@@ -4,6 +4,7 @@ Changes to the server's tools and to this guide, newest first.
 
 ## 2026-12-20
 
+- Server: support the sessionless MCP protocol `2026-07-28` alongside existing session-based clients. Both versions were verified on the public endpoint.
 - Plugin 1.1.0 combines the latest shopping skill, multilingual taxonomy reference, portable packaging for Codex and Claude, and the published client-limit and link guidance. The previous public Claude plugin version was 1.0.1.
 - Documentation: explain optional category suggestions when the server advertises them, including the returned recording status.
 - Evaluation: a failed or unfinished allowed tool, denied permission, or failed local command fails the execution gate even if a shopping call succeeded.

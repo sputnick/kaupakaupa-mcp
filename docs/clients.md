@@ -26,6 +26,8 @@ curl -sS -X POST https://mcp.kaupakaupa.is/mcp -H 'Content-Type: application/jso
 
 A JSON reply with `serverInfo`, the negotiated `protocolVersion` and a `tools` capability means it works (`tools/list` on the session lists the tools). The reply carries an `Mcp-Session-Id` header (add `-i` to see it).
 
+The public endpoint also supports MCP `2026-07-28`. Clients speaking that version use `server/discover`, provide the protocol version and client information in the per-request metadata, and send the `MCP-Protocol-Version` header. No session ID is needed. Older clients continue to initialize and use sessions as in the example above. On 20 December 2026, both `2025-11-25` and `2026-07-28` were verified through the Go MCP SDK against the public endpoint: each listed the eight tools and completed a `list_markets` call.
+
 ## Claude.ai and Claude Desktop (custom connectors)
 
 1. Open Settings, then Connectors (in the current Claude.ai UI this is Customize > Connectors).
