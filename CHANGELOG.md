@@ -2,19 +2,31 @@
 
 Changes to the server's tools and to this guide, newest first.
 
+## 2026-12-20
+
+- Plugin 1.1.0 combines the latest shopping skill, multilingual taxonomy reference, portable packaging for Codex and Claude, and the published client-limit and link guidance. The previous public Claude plugin version was 1.0.1.
+- Documentation: explain optional category suggestions when the server advertises them, including the returned recording status.
+- Evaluation: a failed or unfinished allowed tool, denied permission, or failed local command fails the execution gate even if a shopping call succeeded.
+
 ## 2026-12-14
 
 - Skill: describe observed search limits without inventing retailer coverage; verify an exact variant before using it as an offers anchor, and name the `product_ids` batch parameter explicitly.
 - Taxonomy: support regional locale selection and give an explicit English fallback when a label is missing. Tests now exercise lookup and TSV fallback in both extracted ZIP formats, with opt-in live filters derived from those files.
 - Evaluation: compare direct MCP with installed natural or explicit invocation. Review prompts are maintained in the portable manifest; unsupported requests may complete without tool calls.
 - Documentation: expand Icelandic onboarding, distinguish local installation from pending public listing, and refresh ChatGPT custom-connection guidance.
+- Server: calls from Claude.ai's address range have a higher limit of their own, 600 tool calls per minute and 50,000 per day for each address in the range, because all Claude.ai users call from a few of Anthropic's addresses. Every other address keeps 60 a minute and 2,000 a day.
+- Plugin: version `1.0.1`.
 
 ## 2026-12-13
 
-- Plugin 0.2.0 adds a multilingual category and attribute reference to the shopping skill. It includes localized values and an optional offline lookup helper. The remote tools are unchanged.
+- Prepared a multilingual category and attribute reference for the shopping skill. It includes localized values and an optional offline lookup helper. The remote tools are unchanged.
 - Skill: conflicting model details and missing variant attributes stay outside the ranked comparison. Exact-model searches now have an initial four-search budget and reuse candidate details.
 - Testing: added fresh packaged-plugin shopping conversations for Codex and Claude, plus regression checks for live word-only search, pagination, offer-price ordering and invalid input.
 - Packaging: enforce archive size and entry limits. CI validates main-branch changes and creates a draft GitHub release with validated ZIPs and checksums on matching version tags.
+- Server: the tool descriptions and the server's instructions say why to show the `url` as the link: it opens the product in its shop through `go.kaupakaupa.is`, which records the click. They no longer say "in place of the shop's own address".
+- Server: every tool states `openWorldHint: false`: the tools read only KaupaKaupa's own catalogue.
+- Plugin: `plugin.json` carries a version, `1.0.0`, raised with each release.
+- Guide: the README says what a click on a link records, that no shop pays for a place in the results, and that no click earns KaupaKaupa money today.
 
 ## 2026-12-11
 

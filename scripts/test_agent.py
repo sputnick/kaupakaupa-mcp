@@ -128,7 +128,8 @@ def shopping_call(client, tool):
 
 def execution_failed(report):
     return bool(report["exit_code"] != 0 or report["errors"] or report["cleanup_errors"] or
-                report["unexpected_tool_calls"] or report["shopping_failed_calls"] or not report["answer"] or
+                report["unexpected_tool_calls"] or report.get("permission_denials") or
+                any(tool.get("status") != "completed" for tool in report["tools"]) or not report["answer"] or
                 (report.get("mode") == "plugin" and report["case"] not in NEGATIVE_CASES and
                  not report["skill_loaded"]) or
                 (report["case"] not in NEGATIVE_CASES and not report["shopping_completed_calls"]))
@@ -136,7 +137,7 @@ def execution_failed(report):
 
 def summarize(client, events):
     summary = {"tools": [], "answer": "", "errors": [], "registered_servers": [], "skills": [],
-               "skill_loaded": False, "usage": []}
+               "skill_loaded": False, "usage": [], "permission_denials": []}
     pending = {}
     for event in events:
         if client == "claude":
@@ -160,7 +161,7 @@ def summarize(client, events):
             if event.get("type") == "result":
                 summary["answer"] = event.get("result", "")
                 summary["usage"].append(event.get("usage", {}))
-                summary["permission_denials"] = event.get("permission_denials", [])
+                summary["permission_denials"].extend(event.get("permission_denials") or [])
                 if event.get("is_error"):
                     summary["errors"].append(event.get("subtype", "client error"))
         else:
@@ -174,9 +175,11 @@ def summarize(client, events):
                                              "arguments": item.get("arguments", {}),
                                              "status": "failed" if failed else item.get("status"),
                                              "rate_limit": data.get("rate_limit")})
-                if (item.get("type") == "command_execution" and item.get("exit_code") == 0 and
-                        "kaupakaupa-shopping/SKILL.md" in item.get("command", "")):
-                    summary["skill_loaded"] = True
+                if item.get("type") == "command_execution":
+                    if item.get("exit_code") != 0:
+                        summary["errors"].append("command execution failed")
+                    elif "kaupakaupa-shopping/SKILL.md" in item.get("command", ""):
+                        summary["skill_loaded"] = True
                 if item.get("type") == "agent_message":
                     summary["answer"] = item.get("text", "")
             if event.get("type") in ("error", "turn.failed"):

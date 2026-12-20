@@ -43,7 +43,7 @@ Maintainers need Node 22 or later and Python 3.11 or later. Install the locked d
 | `npm run test:plugin -- /path/to/extracted-local-zip --live` | Verify all eight registered tools and run English and Icelandic word-only searches through the installed plugin |
 | `npm run test:mcp -- --shopping` | Live anonymous protocol and tool discovery, market lookup and two small searches |
 | `npm run test:mcp -- --shopping --word-matching` | Also check word-only counts, pagination, ordering, availability, empty results and blank-query rejection |
-| `npm run test:agent -- --client codex --archive dist/kaupakaupa-0.2.0-local.zip --case phone-en --output dist/evaluations/local` | Run a fresh signed-in shopping conversation and save evidence for manual review |
+| `npm run test:agent -- --client codex --archive dist/kaupakaupa-1.1.0-local.zip --case phone-en --output dist/evaluations/local` | Run a fresh signed-in shopping conversation and save evidence for manual review |
 | `npm run package` | Build the local Codex and Claude package and its SHA-256 checksum |
 | `npm run package -- --format openai-preview` | Build a review preview with OpenAI's anonymous auth metadata |
 | `npm run prepare:review` | Export canonical listing, cases and release notes to `dist/review/` |

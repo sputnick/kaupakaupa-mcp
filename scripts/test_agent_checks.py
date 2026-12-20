@@ -48,6 +48,42 @@ class AgentChecks(unittest.TestCase):
                        "tool_use_id": "skill", "is_error": failed}]}}
             self.assertEqual(summarize("claude", [call, result])["skill_loaded"], not failed)
 
+    def test_claude_execution_rejects_allowed_tool_errors_and_denials(self):
+        def use(name, ident, arguments):
+            return {"type": "assistant", "message": {"content": [{"type": "tool_use", "id": ident,
+                    "name": name, "input": arguments}]}}
+
+        def result(ident, error=False):
+            return {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": ident,
+                    "is_error": error}]}}
+
+        successful = [use("Skill", "skill", {"skill": "kaupakaupa:kaupakaupa-shopping"}), result("skill"),
+                      use("mcp__kaupakaupa__search_products", "search", {}), result("search")]
+        cases = [
+            ("successful read", [use("Read", "read", {}), result("read")], [], False),
+            ("failed read", [use("Read", "read", {}), result("read", True)], [], True),
+            ("pending read", [use("Read", "read", {})], [], True),
+            ("failed skill retry", [use("Skill", "retry", {}), result("retry", True)], [], True),
+            ("permission denial", [], [{"tool_name": "Read"}], True),
+        ]
+        for name, extra, denials, want in cases:
+            with self.subTest(name=name):
+                report = summarize("claude", successful + extra + [{"type": "result", "result": "A response.",
+                    "is_error": False, "permission_denials": denials}])
+                report.update(exit_code=0, cleanup_errors=[], case="phone-en", mode="plugin")
+                self.assertEqual(report["shopping_completed_calls"], 1)
+                self.assertTrue(report["skill_loaded"])
+                self.assertFalse(report["unexpected_tool_calls"])
+                self.assertEqual(execution_failed(report), want)
+
+    def test_failed_codex_command_does_not_pass_execution(self):
+        events = [codex_call(), {"type": "item.completed", "item": {"type": "command_execution",
+                  "command": "fixture", "exit_code": 1}}]
+        report = summarize("codex", events)
+        report.update(exit_code=0, cleanup_errors=[], case="phone-en", mode="direct", answer="A response.")
+        self.assertEqual(report["shopping_completed_calls"], 1)
+        self.assertTrue(execution_failed(report))
+
     def test_isolation_disables_defaults_and_explicit_overrides(self):
         config = {"apps": {"fixture-app": {"enabled": True}},
                   "plugins": {"fixture@market": {"enabled": True}},

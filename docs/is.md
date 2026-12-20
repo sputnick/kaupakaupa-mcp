@@ -27,7 +27,7 @@ codex plugin marketplace add /algild/slod/ad/kaupakaupa-mcp
 codex plugin add kaupakaupa@kaupakaupa-mcp
 ```
 
-Skiptu dæmisslóðinni út fyrir raunverulega slóð. Þessi uppsetning og raunveruleg verslunarsamtöl hafa verið prófuð í Codex CLI 0.177.4. Skráning í opinberri viðbótaskrá og virkni í skjáborðsforriti eru ekki staðfest með þeim prófunum.
+Skiptu dæmisslóðinni út fyrir raunverulega slóð. Uppsetning útgáfu 1.1.0 var staðfest í Codex CLI 0.179.0. Raunveruleg verslunarsamtöl voru prófuð með eldri pakka í Codex CLI 0.177.4. Skráning í opinberri viðbótaskrá og virkni í skjáborðsforriti eru ekki staðfest með þeim prófunum.
 
 Ef þú vilt aðeins tengja verkfærin:
 

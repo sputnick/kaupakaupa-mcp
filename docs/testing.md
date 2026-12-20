@@ -44,8 +44,8 @@ This confirms the installed skill, server declaration, eight registered tools an
 Use an already signed-in Codex CLI or Claude Code account. These tests use model quota and the public catalogue. Run them deliberately after relevant changes, not on every commit.
 
 ```sh
-npm run test:agent -- --client codex --archive dist/kaupakaupa-0.2.0-local.zip --case gifts-is --output dist/evaluations/codex
-npm run test:agent -- --client claude --archive dist/kaupakaupa-0.2.0-local.zip --case phone-en --output dist/evaluations/claude
+npm run test:agent -- --client codex --archive dist/kaupakaupa-1.1.0-local.zip --case gifts-is --output dist/evaluations/codex
+npm run test:agent -- --client claude --archive dist/kaupakaupa-1.1.0-local.zip --case phone-en --output dist/evaluations/claude
 ```
 
 Both clients support both cases. Each starts in a fresh temporary directory with only the shopping prompt. Claude loads the ZIP for that session. Codex installs an extracted package through a uniquely named temporary marketplace in the current signed-in configuration, then removes the test plugin and marketplace in `finally`. Its per-run configuration disables unrelated MCP servers, plugins and app integrations, and explicitly enables the temporary shopping plugin. Authentication is reused, so this is a fresh conversation, not a pristine account. Inspect the recorded calls and `unexpected_tool_calls`; managed settings can affect the effective environment. Check `cleanup_errors` if the run is interrupted or fails. A force-killed process may need manual cleanup using the recorded `test_marketplace` name.

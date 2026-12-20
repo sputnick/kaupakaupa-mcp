@@ -8,7 +8,7 @@ The server speaks the Model Context Protocol (MCP). Add this address to any clie
 https://mcp.kaupakaupa.is/mcp
 ```
 
-No sign-in, API key or OAuth is needed. The server is anonymous and read-only: it never buys, reserves or changes anything.
+No sign-in, API key or OAuth is needed. The server is anonymous. Its tools search and describe products and never buy, reserve, or change the catalogue. When category-suggestion fields are advertised, the product-detail tools can also store an unverified suggestion for human review.
 
 This repository holds the setup guide for each client and an agent skill that teaches an assistant how to shop well with the tools. The server itself is not in this repository.
 
@@ -25,7 +25,7 @@ codex plugin marketplace add /absolute/path/to/kaupakaupa-mcp
 codex plugin add kaupakaupa@kaupakaupa-mcp
 ```
 
-This installs the shared shopping skill and connects the tools together. Local installation and fresh shopping conversations have been tested in Codex CLI 0.177.4. GitHub marketplace installation of the pending changes and Codex desktop remain unverified. The package builds in this checkout; a build does not establish a public release.
+This installs the shared shopping skill and connects the tools together. Installation of the 1.1.0 package was verified in Codex CLI 0.179.0. Fresh shopping conversations were tested with the earlier package in Codex CLI 0.177.4. GitHub marketplace installation of the pending changes and Codex desktop remain unverified. The package builds in this checkout; a build does not establish a public release.
 
 For a developer who only wants the remote tools, use the direct connection:
 
@@ -64,9 +64,11 @@ Try one of these prompts.
 | `get_shop` | A shop's profile by domain, or shops by name |
 | `list_markets` | The markets served, with currency and default language |
 
-Every amount is `{amount, currency}` in whole units. Every product and shop `url` in an answer is a `go.kaupakaupa.is` link that takes the shopper to the shop. Answers never contain a shop's own web address: follow the link to reach the shop. The only market today is `is` (Iceland), with prices in ISK.
+Every amount is `{amount, currency}` in whole units. Every product and shop `url` in an answer is a `go.kaupakaupa.is` link that takes the shopper to the shop. KaupaKaupa records each click on such a link (which product or shop, when, from which assistant, and the browser's user agent). The click record holds no IP address; like any web server, ours logs the address of the browser that opens the link and keeps it for a few days, and the shop is told the visit came from KaupaKaupa. No shop pays for a place in the results: they are ranked by relevance or by the sort you ask for, and KaupaKaupa earns nothing from a click today. Answers never contain a shop's own web address: follow the link to reach the shop. The only market today is `is` (Iceland), with prices in ISK.
 
 The server sends its own usage instructions to the client when it connects, and each tool carries a description. A client that only has the address still gets everything it needs.
+
+When the tool schema includes category suggestions, an assistant can report a clearly incorrect category using `category_mismatch: true` and `expected_category` with a valid category code in `get_product`, or `category_feedback` entries for the products in `get_products`. The returned category is unchanged. Only `recorded` or `duplicate` in the feedback status confirms storage for review. `rejected` or `unavailable` means the suggestion was not stored.
 
 ## The skill
 
@@ -126,9 +128,10 @@ Replace `256.jpg` with `512.jpg` for the larger size. It is a small JPEG served 
 
 - Every answer says how much of the limit is left: a `rate_limit` object (`remaining_minute`, `remaining_day`) and a last text line such as "Rate limit: 19 calls left this minute, 1994 today". The figures are shared by every caller from the same address.
 - 60 tool calls per minute and 2,000 per day per client address. Over the limit a tool answers "rate limit reached, try again in N s". In `get_products` each product counts as one call.
-- Hosted assistants such as ChatGPT and Claude.ai call from the vendor's servers, so their users share those limits.
+- Hosted assistants call from the vendor's servers, so their users share the limits of the vendor's addresses. Claude.ai calls from Anthropic's published address range, which has a higher limit of its own: 600 tool calls per minute and 50,000 per day for each of those addresses, shared by the Claude.ai users whose calls come from it. Other hosted assistants, such as ChatGPT, share the ordinary limits above.
 - A search reaches at most 100 products (5 pages of 20). Narrow it with filters.
 - Usage is counted per tool and client name, without the caller's address or the query text. Searches are logged like searches on the website.
+- A click on a `go.kaupakaupa.is` link is recorded before the shop opens. The privacy policy says what the record holds and how long it is kept.
 - Shops that KaupaKaupa has withdrawn from its results are never returned by any tool.
 
 ## Reading a search answer
