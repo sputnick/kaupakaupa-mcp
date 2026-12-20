@@ -84,6 +84,30 @@ class AgentChecks(unittest.TestCase):
         self.assertEqual(report["shopping_completed_calls"], 1)
         self.assertTrue(execution_failed(report))
 
+    def test_unfinished_codex_work_fails_even_after_successful_search(self):
+        for kind in ("mcp_tool_call", "command_execution"):
+            item = {"type": kind, "id": "unfinished", "status": "in_progress",
+                    "server": "kaupakaupa", "tool": "get_product"}
+            for event_type in ("item.started", "item.updated"):
+                with self.subTest(kind=kind, event=event_type):
+                    report = summarize("codex", [codex_call(), {"type": event_type, "item": item}])
+                    report.update(exit_code=0, cleanup_errors=[], case="phone-en", mode="direct",
+                                  answer="A response.")
+                    self.assertEqual(report["shopping_completed_calls"], 1)
+                    self.assertTrue(execution_failed(report))
+
+    def test_completed_codex_work_clears_pending_state(self):
+        for kind in ("mcp_tool_call", "command_execution"):
+            item = {"type": kind, "id": "work", "server": "kaupakaupa", "tool": "search_products"}
+            events = [codex_call(), {"type": "item.started", "item": dict(item, status="in_progress")},
+                      {"type": "item.updated", "item": dict(item, status="in_progress")},
+                      {"type": "item.completed", "item": dict(item, status="completed", exit_code=0)}]
+            with self.subTest(kind=kind):
+                report = summarize("codex", events)
+                report.update(exit_code=0, cleanup_errors=[], case="phone-en", mode="direct",
+                              answer="A response.")
+                self.assertFalse(execution_failed(report))
+
     def test_isolation_disables_defaults_and_explicit_overrides(self):
         config = {"apps": {"fixture-app": {"enabled": True}},
                   "plugins": {"fixture@market": {"enabled": True}},

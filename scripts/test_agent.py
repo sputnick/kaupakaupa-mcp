@@ -166,7 +166,15 @@ def summarize(client, events):
                     summary["errors"].append(event.get("subtype", "client error"))
         else:
             item = event.get("item", {})
-            if event.get("type") == "item.completed":
+            event_type = event.get("type")
+            if event_type in ("item.started", "item.updated") and item.get("type") in (
+                    "mcp_tool_call", "command_execution"):
+                if item.get("id"):
+                    pending[item["id"]] = item["type"]
+                else:
+                    summary["errors"].append("unfinished tool or command has no item ID")
+            if event_type == "item.completed":
+                pending.pop(item.get("id"), None)
                 if item.get("type") == "mcp_tool_call":
                     result = item.get("result") or {}
                     data = result.get("structured_content") or result.get("structuredContent") or {}
@@ -186,6 +194,9 @@ def summarize(client, events):
                 summary["errors"].append(event.get("message") or event.get("error"))
             if event.get("type") == "turn.completed":
                 summary["usage"].append(event.get("usage", {}))
+    if client == "codex":
+        for kind in pending.values():
+            summary["errors"].append(f"unfinished {kind}")
     shopping = [tool for tool in summary["tools"] if shopping_call(client, tool)]
     summary["unexpected_tool_calls"] = [tool for tool in summary["tools"] if not shopping_call(client, tool)
                                         and (client == "codex" or tool.get("name") not in ("Read", "Skill"))]
