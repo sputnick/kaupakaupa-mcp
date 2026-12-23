@@ -2,6 +2,11 @@
 
 Changes to the server's tools and to this guide, newest first.
 
+## 2026-12-23
+
+- Server: `search_products` accepts `leave_out_accessories`, and an answer where accessories are common carries `accessories_note`.
+- Skill and recipes: leave accessories out when the user wants the device; a price floor comes second.
+
 ## 2026-12-20
 
 - Server: support the sessionless MCP protocol `2026-07-28` alongside existing session-based clients. Both versions were verified on the public endpoint.

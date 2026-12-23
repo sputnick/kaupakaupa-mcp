@@ -6,16 +6,16 @@ Each recipe lists the calls in order. Amounts are examples in ISK for the `is` m
 
 Example request: "Where can I find the best price for an iPhone 17 Pro 256GB?"
 
-1. Search by model and storage in relevance order. A price floor can help remove accessories and placeholders.
+1. Search by model and storage in relevance order, leaving out accessories. A price floor can help remove placeholders and what is left.
 
    ```json
-   {"query": "iPhone 17 Pro 256GB", "price_min": {"amount": 100000, "currency": "ISK"}, "sort": "relevance", "page_size": 12}
+   {"query": "iPhone 17 Pro 256GB", "leave_out_accessories": true, "price_min": {"amount": 100000, "currency": "ISK"}, "sort": "relevance", "page_size": 12}
    ```
 
    To list only the listings that contain every word, cheapest first, search again with `match_words_only`:
 
    ```json
-   {"query": "iPhone 17 Pro 256GB", "match_words_only": true, "sort": "price_asc", "in_stock_only": true, "page_size": 10}
+   {"query": "iPhone 17 Pro 256GB", "leave_out_accessories": true, "match_words_only": true, "sort": "price_asc", "in_stock_only": true, "page_size": 10}
    ```
 
 2. Check `word_matches`, `result_categories`, names and snippets. Separate the exact Pro 256GB from Pro Max, other capacities, accessories, and listings with unconfirmed storage.

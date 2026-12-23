@@ -55,7 +55,7 @@ Try one of these prompts.
 
 | Tool | What it does |
 |---|---|
-| `search_products` | Keyword search with filters: category, price range, brand, shop, attributes, on sale, in stock, sort, and an option to keep only products that match every word |
+| `search_products` | Keyword search with filters: category, price range, brand, shop, attributes, on sale, in stock, sort, and options to keep only products that match every word or to leave out accessories |
 | `get_product` | One product: price, discount, delivery facts, when the price was checked, description, category trail |
 | `get_products` | Up to 10 products at once, to compare candidates |
 | `get_offers` | The shops whose listings were matched as the same product, cheapest first |
@@ -140,6 +140,7 @@ Replace `256.jpg` with `512.jpg` for the larger size. It is a small JPEG served 
 - `total` is the size of the candidate set and includes loosely related products: a query with two real matches can report 200. `word_matches`, when present, is how many products match the words of the query. It is left out for queries that use search operators (`or`, a leading minus, quotes).
 - With `match_words_only: true`, every product in the answer matches the words of the query: loosely related products are left out, and an empty answer stays empty instead of being retried with looser words. `word_matches` is then always present and equals `total`. Use it to rank one exact product by price; a listing can still match every word and be another variant.
 - `result_categories` lists the categories of the products on the page, with codes you can filter by.
+- With `leave_out_accessories: true`, cases, cables, chargers and other accessories are left out. When a search without it has many accessories among its word matches, the answer carries `accessories_note` with their share. A query that names an accessory gets no note.
 
 ## Known limits of the data
 
