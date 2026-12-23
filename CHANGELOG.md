@@ -6,6 +6,7 @@ Changes to the server's tools and to this guide, newest first.
 
 - Server: `search_products` accepts `leave_out_accessories`, and an answer where accessories are common carries `accessories_note`.
 - Skill and recipes: leave accessories out when the user wants the device; a price floor comes second.
+- Server: a product on sale now shows the shop's normal price as `price` and what the shopper pays as `discount_price`, in `search_products`, `get_product` and `get_products`. More sales are reported this way than before, and `on_sale` returns only products with a real price cut.
 
 ## 2026-12-20
 
