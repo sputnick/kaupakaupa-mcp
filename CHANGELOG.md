@@ -4,6 +4,10 @@ Changes to the server's tools and to this guide, newest first.
 
 ## 2026-12-23
 
+- Server: common alternative field names are accepted, for example `limit` for `page_size`, `in_stock` for `in_stock_only` and `id` for `product_id`. The names in the tool schemas are unchanged and remain the ones to use. The same field sent under two names with different values is refused.
+- Server: a `page_size` above 20 returns 20 products and is no longer refused.
+- Server: a call with any other unknown field is still refused, and the message lists the fields the tool takes.
+- Server: product searches and shop lookups can take up to 9 seconds before the server answers that it is busy (5 before).
 - Server: `search_products` accepts `leave_out_accessories`, and an answer where accessories are common carries `accessories_note`.
 - Skill and recipes: leave accessories out when the user wants the device; a price floor comes second.
 - Server: a product on sale now shows the shop's normal price as `price` and what the shopper pays as `discount_price`, in `search_products`, `get_product` and `get_products`. More sales are reported this way than before, and `on_sale` returns only products with a real price cut.
