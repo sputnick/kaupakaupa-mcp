@@ -2,6 +2,11 @@
 
 Changes to the server's tools and to this guide, newest first.
 
+## 2026-12-24
+
+- Server: `lowest_30d` is no longer above the current price right after a price cut, and `is_lowest_price_30d` now marks such a product when the history is long enough.
+- Skill: drop the warning that `lowest_30d` can lag a price change by a day.
+
 ## 2026-12-23
 
 - Server: common alternative field names are accepted, for example `limit` for `page_size`, `in_stock` for `in_stock_only` and `id` for `product_id`. The names in the tool schemas are unchanged and remain the ones to use. The same field sent under two names with different values is refused.
