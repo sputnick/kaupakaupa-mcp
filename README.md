@@ -121,7 +121,7 @@ Replace `256.jpg` with `512.jpg` for the larger size. It is a small JPEG served 
 `search_products` takes an optional `include_images: true`. The server then returns small JPEG pictures (at most 256 px) for up to the first four products, as image content after the text of the answer. The structured answer says which picture belongs to which product (`images`: `product_id` and `content_index`) and which products have no picture and why (`images_missing`).
 
 - Each picture counts as one call against the rate limit.
-- Every product on the page appears either in `images` or in `images_missing`. A picture can be missing because the shop refused, the file is too large or in a format the server cannot read, the product has none, or it was `not_requested`: pictures are tried for the first four products only.
+- Every product on the page appears either in `images` or in `images_missing`. A picture can be missing because the shop refused (also when its robots.txt does not allow our reader), the file is too large or in a format the server cannot read, the product has none, or it was `not_requested`: pictures are tried for the first four products only.
 - This is a test and may change or be withdrawn. Whether your client passes image content on to the model depends on the client.
 
 ## Limits and privacy
