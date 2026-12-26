@@ -2,6 +2,10 @@
 
 Changes to the server's tools and to this guide, newest first.
 
+## 2026-12-26
+
+- The server is listed in the official MCP Registry as `is.kaupakaupa/product-search`, version 1.0.0. `server.json` is that entry. Tools, answers and limits are unchanged.
+
 ## 2026-12-24
 
 - Server: each tool call now also records which products were returned and at what price, as the privacy policy says. Tools, answers and limits are unchanged.

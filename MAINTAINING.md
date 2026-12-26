@@ -16,6 +16,7 @@ Update this repository in the same piece of work as any change to the server's t
 | Protocol versions or transport change | The top of `docs/clients.md` and its troubleshooting section |
 | The server's address changes | `.mcp.json`, `README.md`, section 1 of the skill, and every snippet in `docs/clients.md` |
 | A new market is served | `README.md` (market and currency lines) and the recipe examples |
+| The server's name, short description, website, icon or address changes | `server.json`, the MCP Registry entry. A published version cannot be changed: raise `version` and publish it again |
 
 ## Check before you commit
 
